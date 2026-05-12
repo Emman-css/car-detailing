@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elite Shine Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Inter',sans-serif;
+  background: radial-gradient(circle at top,#0b1224,#050816);
+  overflow-x:hidden;
+  color:#fff;
+}
+
+.glow{
+  position:absolute;
+  width:700px;
+  height:700px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.25;
+  animation:float 10s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(40px)}
+}
+
+.card{
+  transition:0.3s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 0 35px rgba(34,211,238,.15);
+}
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#22d3ee;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body class="text-white overflow-x-hidden">
+
+<!-- GLOWS -->
+<div class="glow bg-cyan-500 top-[-250px] left-[-250px]"></div>
+<div class="glow bg-blue-600 bottom-[-250px] right-[-250px]"></div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 backdrop-blur-xl bg-black/40 border-b border-white/10">
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row gap-3 sm:gap-0 justify-between sm:items-center">
+
+  <div>
+    <h1 class="text-xl sm:text-2xl font-extrabold text-cyan-300">
+      Elite Shine Dashboard
+    </h1>
+    <p class="text-xs text-gray-400">
+      Premium Automotive Care & Accessories
+    </p>
+  </div>
+
+  <div class="flex items-center gap-3 sm:gap-4 flex-wrap sm:flex-nowrap">
+
+    <div class="text-sm text-gray-300">
+      Cart:
+      <span id="count" class="text-cyan-300 font-bold">0</span>
+    </div>
+
+    <button onclick="goCheckout()"
+      class="bg-gradient-to-r from-cyan-400 to-blue-500 text-black px-4 sm:px-5 py-2 rounded-xl font-semibold hover:scale-105 transition text-sm sm:text-base">
+      Checkout
+    </button>
+
+    <button onclick="logout()"
+      class="bg-red-500 px-3 sm:px-4 py-2 rounded-xl hover:bg-red-600 transition text-sm sm:text-base">
+      Logout
+    </button>
+
+  </div>
+
+</div>
+</header>
+
+<!-- HERO -->
+<section class="px-4 sm:px-6 pt-10 sm:pt-16 pb-10">
+
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+  <div class="space-y-6">
+
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+      Luxury <span class="text-cyan-300">Vehicle Care</span><br>
+      Beyond Detailing
+    </h2>
+
+    <p class="text-gray-300 text-base sm:text-lg">
+      Book detailing packages, purchase premium car care products,
+      and upgrade your driving experience with Elite Shine.
+    </p>
+
+    <div class="flex gap-3 sm:gap-4 flex-wrap text-sm sm:text-base">
+
+      <div class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl">
+        🚗 500+ Vehicles Detailed
+      </div>
+
+      <div class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl">
+        ⭐ Ceramic Protection
+      </div>
+
+      <div class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl">
+        🧼 Premium Products
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SUMMARY -->
+  <div id="summary"
+  class="bg-white/5 border border-cyan-400/20 backdrop-blur-xl p-5 sm:p-6 rounded-3xl shadow-xl w-full">
+
+    <h2 class="text-xl sm:text-2xl font-bold text-cyan-300 mb-4">
+      Booking Summary
+    </h2>
+
+    <ul id="list" class="space-y-2 text-gray-300 text-sm"></ul>
+
+    <div class="border-t border-white/10 mt-5 pt-4 flex justify-between items-center">
+      <span class="text-gray-300">Total</span>
+      <span class="text-xl sm:text-2xl font-bold text-cyan-300">
+        $<span id="total">0</span>
+      </span>
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="px-4 sm:px-6 py-12">
+
+<div class="max-w-7xl mx-auto">
+
+<h2 class="text-2xl sm:text-3xl font-bold mb-8 text-cyan-300">
+  Premium Services
+</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<!-- CARD -->
+<div class="service card bg-white/5 border border-white/10 p-6 rounded-3xl"
+data-name="Exterior Detailing"
+data-price="50">
+
+<h3 class="text-lg sm:text-xl font-bold text-cyan-300">Exterior Detailing</h3>
+<p class="text-gray-400 mt-3 text-sm">Paint-safe wash, polish, wax & gloss restoration.</p>
+<p class="text-blue-400 text-xl font-bold mt-4">$50</p>
+
+<button onclick="addService(this)"
+class="mt-5 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold py-3 rounded-xl">
+Add Service
+</button>
+
+</div>
+
+<!-- CARD (others unchanged but responsive already applied) -->
+<div class="service card bg-white/5 border border-white/10 p-6 rounded-3xl"
+data-name="Ceramic Coating"
+data-price="180">
+
+<h3 class="text-lg sm:text-xl font-bold text-cyan-300">Ceramic Coating</h3>
+<p class="text-gray-400 mt-3 text-sm">Long-lasting paint protection & hydrophobic finish.</p>
+<p class="text-blue-400 text-xl font-bold mt-4">$180</p>
+
+<button onclick="addService(this)"
+class="mt-5 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold py-3 rounded-xl">
+Add Service
+</button>
+
+</div>
+
+<div class="service card bg-white/5 border border-white/10 p-6 rounded-3xl"
+data-name="Interior Restoration"
+data-price="100">
+
+<h3 class="text-lg sm:text-xl font-bold text-cyan-300">Interior Restoration</h3>
+<p class="text-gray-400 mt-3 text-sm">Leather treatment, stain removal & dashboard restoration.</p>
+<p class="text-blue-400 text-xl font-bold mt-4">$100</p>
+
+<button onclick="addService(this)"
+class="mt-5 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold py-3 rounded-xl">
+Add Service
+</button>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="px-4 sm:px-6 py-14">
+
+<div class="max-w-7xl mx-auto">
+
+<h2 class="text-2xl sm:text-3xl font-bold mb-8 text-cyan-300">
+  Products We Sell
+</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<!-- PRODUCTS (same structure, already responsive-safe) -->
+
+<div class="service card bg-white/5 border border-white/10 p-5 rounded-2xl"
+data-name="Ceramic Spray Kit" data-price="25">
+
+<h3 class="text-cyan-300 font-bold">Ceramic Spray Kit</h3>
+<p class="text-gray-400 text-sm mt-2">Hydrophobic coating spray.</p>
+<p class="text-blue-400 font-bold text-xl mt-4">$25</p>
+
+<button onclick="addService(this)"
+class="mt-4 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black py-2 rounded-xl">
+Add to Cart
+</button>
+
+</div>
+
+<div class="service card bg-white/5 border border-white/10 p-5 rounded-2xl"
+data-name="Microfiber Towels" data-price="15">
+
+<h3 class="text-cyan-300 font-bold">Microfiber Towels</h3>
+<p class="text-gray-400 text-sm mt-2">Ultra-soft detailing towels.</p>
+<p class="text-blue-400 font-bold text-xl mt-4">$15</p>
+
+<button onclick="addService(this)"
+class="mt-4 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black py-2 rounded-xl">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-4 sm:px-6 py-14 border-t border-white/10 bg-black/30">
+
+<div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+<div>
+<h3 class="text-xl font-bold text-cyan-300">Elite Shine</h3>
+<p class="text-gray-400 mt-4 text-sm">
+Premium automotive detailing services in Kenya.
+</p>
+</div>
+
+</div>
+
+</footer>
+
+<script>
+let cart = [];
+
+function addService(btn){
+  const card = btn.closest(".service");
+  const name = card.dataset.name;
+  const price = parseInt(card.dataset.price);
+
+  cart.push({name,price});
+  updateUI();
+}
+
+function updateUI(){
+  const list = document.getElementById("list");
+  const total = document.getElementById("total");
+  const count = document.getElementById("count");
+
+  list.innerHTML = "";
+  let overall = 0;
+
+  cart.forEach(item=>{
+    overall += item.price;
+    const li = document.createElement("li");
+    li.textContent = `${item.name} - $${item.price}`;
+    list.appendChild(li);
+  });
+
+  total.innerText = overall;
+  count.innerText = cart.length;
+
+  localStorage.setItem("eliteCart", JSON.stringify(cart));
+}
+
+function goCheckout(){
+  window.location.href = "checkout.html";
+}
+
+function logout(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

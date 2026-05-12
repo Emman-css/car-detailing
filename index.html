@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elite Shine Detailing</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #0b1224, #050816);
+  overflow-x: hidden;
+  color: #F8FAFC;
+}
+
+/* glow layers */
+.glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(50px); }
+}
+
+/* fade */
+.fade {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND GLOWS -->
+<div class="glow top-[-200px] left-[-200px] bg-cyan-400/20"></div>
+<div class="glow bottom-[-200px] right-[-200px] bg-blue-500/20"></div>
+
+<!-- SHINE OVERLAY -->
+<div class="pointer-events-none fixed inset-0 opacity-10 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.3),transparent_60%)]"></div>
+
+<!-- NAV -->
+<nav class="fixed w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-6xl mx-auto flex justify-between px-6 py-4">
+    <h1 class="text-cyan-300 font-bold text-xl drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+      Elite Shine
+    </h1>
+
+    <div class="hidden md:flex space-x-6 text-gray-300 text-sm">
+      <a class="hover:text-cyan-300 transition" href="#home">Home</a>
+      <a class="hover:text-cyan-300 transition" href="#about">About</a>
+      <a class="hover:text-cyan-300 transition" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="min-h-screen flex items-center pt-28 px-6">
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+  <!-- TEXT -->
+  <div class="fade space-y-6">
+    <h2 class="text-5xl font-extrabold leading-tight">
+      Luxury <span class="text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,0.6)]">Car Detailing</span><br/>
+      That Restores Shine
+    </h2>
+
+    <p class="text-gray-300">
+      Ceramic coating, deep interior restoration, and premium exterior polishing that brings your car back to showroom perfection.
+    </p>
+
+    <div class="flex gap-4">
+      <button onclick="openBooking()"
+        class="bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold px-6 py-3 rounded-xl shadow-lg shadow-cyan-500/30 hover:scale-105 transition">
+        Book Now
+      </button>
+
+      <button onclick="document.getElementById('loginBox').scrollIntoView({behavior:'smooth'})"
+        class="border border-cyan-400 text-cyan-300 px-6 py-3 rounded-xl hover:bg-cyan-400/10 transition hover:scale-105">
+        Login
+      </button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginBox"
+    class="fade bg-white/5 border border-cyan-400/20 backdrop-blur-xl p-8 rounded-2xl shadow-xl shadow-cyan-500/10">
+
+    <h3 class="text-xl font-semibold mb-6 text-center">Client Login</h3>
+
+    <input id="username" Required class="w-full mb-3 p-3 bg-black/40 rounded border border-white/10" placeholder="Username">
+    <input class="w-full mb-5 p-3 bg-black/40 rounded border border-white/10" type="password" placeholder="Password">
+
+    <button onclick="loginUser()"
+      class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold py-3 rounded-xl hover:scale-105 transition">
+      Login
+    </button>
+
+    <p class="text-xs text-gray-400 mt-4 text-center">
+      Secure dashboard access
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-6 bg-black/20">
+  <div class="max-w-4xl mx-auto text-center space-y-4 fade">
+    <h2 class="text-3xl font-bold text-cyan-300">About Us</h2>
+    <p class="text-gray-300">
+      We provide high-end automotive detailing services across Kiambu and Nairobi using premium products and professional-grade techniques.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6">
+  <div class="text-center space-y-3 fade">
+    <h2 class="text-3xl font-bold text-cyan-300">Contact</h2>
+    <p class="text-gray-300">support@eliteshine.com</p>
+    <p class="text-gray-300">+254 111 250 107</p>
+  </div>
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/254111250107" target="_blank"
+class="fixed bottom-6 right-6 bg-green-500 px-5 py-3 rounded-full shadow-lg hover:scale-110 transition">
+💬 WhatsApp
+</a>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal"
+class="hidden fixed inset-0 bg-black/70 flex items-center justify-center">
+
+  <div class="bg-gray-900 p-6 rounded-2xl w-96 border border-cyan-400/20 shadow-xl">
+
+    <h2 class="text-xl mb-4 font-bold text-cyan-300">Book a Service</h2>
+
+    <input class="w-full mb-3 p-2 bg-black/40 rounded" placeholder="Name">
+    <input class="w-full mb-3 p-2 bg-black/40 rounded" placeholder="Phone">
+
+    <select class="w-full mb-4 p-2 bg-black/40 rounded">
+      <option>Full Detailing</option>
+      <option>Interior Cleaning</option>
+      <option>Ceramic Coating</option>
+    </select>
+
+    <button onclick="submitBooking()"
+      class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-semibold py-2 rounded hover:scale-105 transition">
+      Submit Request
+    </button>
+
+    <button onclick="closeBooking()" class="w-full mt-3 text-sm text-gray-400">
+      Cancel
+    </button>
+
+  </div>
+</div>
+
+<script>
+function loginUser() {
+  window.location.href = "dashboard.html";
+}
+
+function openBooking() {
+  document.getElementById("bookingModal").classList.remove("hidden");
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").classList.add("hidden");
+}
+
+function submitBooking() {
+  const inputs = document.querySelectorAll("#bookingModal input");
+  const name = inputs[0].value;
+  const phone = inputs[1].value;
+  const service = document.querySelector("#bookingModal select").value;
+
+  const msg = `Booking Request:%0AName: ${name}%0APhone: ${phone}%0AService: ${service}`;
+
+  window.open(`https://wa.me/254700000000?text=${msg}`, "_blank");
+}
+</script>
+
+</body>
+</html>
